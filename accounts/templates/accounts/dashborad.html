@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Dashboard</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f9fafc;
+            padding: 40px;
+        }
+        .container {
+            max-width: 700px;
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            margin: auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h2 { color: #333; }
+        .info {
+            background: #e9f5ff;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+        }
+        a {
+            text-decoration: none;
+            color: #007bff;
+        }
+        a:hover { text-decoration: underline; }
+        .logout {
+            float: right;
+            background: #ff4757;
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .logout:hover { background: #c0392b; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Hello, {{ user.username }} 👋</h2>
+    <button class="logout" onclick="window.location.href='{% url 'logout' %}'">Logout</button>
+    <div class="info">
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>Role:</strong> {{ user.role|title }}</p>
+    </div>
+    {% if user.role == 'admin' %}
+        <p><a href="{% url 'admin_dashboard' %}">Go to Admin Dashboard →</a></p>
+    {% endif %}
+</div>
+</body>
+</html>
